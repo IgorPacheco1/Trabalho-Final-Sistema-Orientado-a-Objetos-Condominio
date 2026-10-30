@@ -61,3 +61,11 @@ SistemaCondominio/
     ├── Reserva.cs
     └── Ocorrencia.cs
 ```
+
+---
+
+## Diagrama de classes
+
+![Diagrama de classes do Sistema de Condomínio](diagrama-de-classes.png)
+
+O código-fonte do diagrama (Mermaid) está em [`diagrama-de-classes.mmd`](diagrama-de-classes.mmd), para facilitar a atualização conforme o projeto evoluir.

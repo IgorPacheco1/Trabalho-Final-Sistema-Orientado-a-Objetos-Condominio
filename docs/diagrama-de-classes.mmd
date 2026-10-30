@@ -1,0 +1,67 @@
+classDiagram
+direction TB
+class Condominio {
+  -List~Unidade~ unidades
+  -List~AreaComum~ areas
+  -List~Reserva~ reservas
+  -List~Ocorrencia~ ocorrencias
+  +CadastrarUnidade(Unidade)
+  +GerarTaxasDoMes(mes, ano)
+  +ReservarArea(...)
+  +ListarInadimplentes()
+  +RegistrarOcorrencia(...)
+}
+class Unidade {
+  <<abstract>>
+  +string Numero
+  +double AreaM2
+  +AdicionarMorador(Morador)
+  +EstaInadimplente() bool
+  +CalcularTaxa()* decimal
+}
+class Apartamento { +int QuantidadeVagas }
+class Cobertura { +double AreaTerraco
+  +bool PossuiPiscina }
+class SalaComercial { +string RamoAtividade }
+class AreaComum {
+  <<abstract>>
+  +string Nome
+  +int Capacidade
+  +ValidarReserva(inicio, fim)*
+  +DescreverRegra()* string
+}
+class SalaoDeFestas { +int DiasAntecedencia }
+class Churrasqueira { +TimeSpan HorarioLimite }
+class Quadra { +TimeSpan DuracaoMaxima }
+class Morador { +string Nome
+  +string Cpf
+  +string Telefone }
+class Taxa { +int Mes
+  +int Ano
+  +decimal Valor
+  +DateTime Vencimento
+  +bool Paga
+  +Pagar()
+  +EstaVencida() bool }
+class Reserva { +DateTime Inicio
+  +DateTime Fim
+  +ConflitaCom(inicio, fim) bool }
+class Ocorrencia { +string Descricao
+  +DateTime Data
+  +SituacaoOcorrencia Situacao
+  +AlterarSituacao(nova) }
+Unidade <|-- Apartamento
+Unidade <|-- Cobertura
+Unidade <|-- SalaComercial
+AreaComum <|-- SalaoDeFestas
+AreaComum <|-- Churrasqueira
+AreaComum <|-- Quadra
+Condominio "1" o-- "*" Unidade
+Condominio "1" o-- "*" AreaComum
+Condominio "1" o-- "*" Reserva
+Condominio "1" o-- "*" Ocorrencia
+Unidade "1" o-- "*" Morador
+Unidade "1" *-- "*" Taxa
+Reserva "*" --> "1" AreaComum
+Reserva "*" --> "1" Unidade
+Ocorrencia "*" --> "1" Morador : autor
