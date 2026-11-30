@@ -23,7 +23,36 @@ public class Ocorrencia
         Autor = autor;
     }
 
-    
+    public void AlterarSituacao(SituacaoOcorrencia novaSituacao)
+    {
+        if (!Enum.IsDefined(typeof(SituacaoOcorrencia), novaSituacao))
+        {
+            throw new ArgumentException("Situação inválida.");
+        }
+
+        if (Situacao == novaSituacao)
+        {
+            throw new InvalidOperationException("A situação da ocorrência já está definida como a situação desejada.");
+        }
+
+        if (Situacao == SituacaoOcorrencia.Resolvida)
+        {
+            throw new InvalidOperationException("Não é possível alterar a situação de uma ocorrência que já foi resolvida.");
+        }
+
+        if (Situacao == SituacaoOcorrencia.EmAndamento && novaSituacao == SituacaoOcorrencia.Aberta)
+        {
+            throw new InvalidOperationException("Não é possível alterar a situação de uma ocorrência de 'Em Andamento' para 'Aberta'.");
+        }
+
+        if (Situacao == SituacaoOcorrencia.Aberta && novaSituacao == SituacaoOcorrencia.Resolvida)
+        {
+            throw new InvalidOperationException("Não é possível alterar a situação de uma ocorrência de 'Aberta' para 'Resolvida' diretamente. Primeiro, altere para 'Em Andamento'.");
+        }
+
+        Situacao = novaSituacao;
+    }
+
 
 
 }
