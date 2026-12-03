@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 // Classe estática auxiliar: não precisa ser instanciada (new Leitura()) para ser usada.
 // Centraliza a leitura do teclado para evitar repetir TryParse e validações por todo o Menu.
@@ -64,6 +65,24 @@ public static class Leitura
                 return false;
 
             Console.WriteLine("Resposta inválida. Digite 's' para sim ou 'n' para não.");
+        }
+    }
+
+    // Usa DateTime.TryParseExact para aceitar somente o formato dd/MM/aaaa HH:mm (ex.: 20/12/2026 18:00)
+    public static DateTime LerDataHora(string mensagem)
+    {
+        while (true)
+        {
+            Console.Write(mensagem);
+            string entrada = (Console.ReadLine() ?? "").Trim();
+
+            if (DateTime.TryParseExact(entrada, "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture,
+                                       DateTimeStyles.None, out DateTime valor))
+            {
+                return valor;
+            }
+
+            Console.WriteLine("Data inválida. Use o formato dd/MM/aaaa HH:mm (ex.: 20/12/2026 18:00).");
         }
     }
 }
