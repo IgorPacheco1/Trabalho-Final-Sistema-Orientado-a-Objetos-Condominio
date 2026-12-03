@@ -32,6 +32,8 @@ public class Menu
             Console.WriteLine("8 - Listar Unidades Inadimplentes");
             Console.WriteLine("9 - Registrar Ocorrência");
             Console.WriteLine("10 - Listar / Atualizar Ocorrências");
+            Console.WriteLine("11 - Reservar Área Comum");
+            Console.WriteLine("12 - Listar Reservas");
             Console.WriteLine("0 - Sair");
 
             opcao = Leitura.LerInt("Escolha uma opção: ");
@@ -68,6 +70,12 @@ public class Menu
                     break;
                 case 10:
                     GerenciarOcorrencias();
+                    break;
+                case 11:
+                    ReservarAreaComum();
+                    break;
+                case 12:
+                    ListarReservas();
                     break;
                 case 0:
                     Console.WriteLine("Encerrando o sistema...");
@@ -334,6 +342,78 @@ public class Menu
         catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
         {
             Console.WriteLine($"Não foi possível alterar: {ex.Message}");
+        }
+    }
+
+    // Mostra as áreas com a regra de cada uma, lê unidade e horário e chama AreaComum.Reservar(),
+    // tratando cada exceção personalizada com uma mensagem específica.
+    private void ReservarAreaComum()
+    {
+        Console.WriteLine("=== ÁREAS COMUNS ===");
+        for (int i = 0; i < condominio.AreasComuns.Count; i++)
+        {
+            // ToString() de cada área já mostra a regra (polimorfismo via DescreverRegra)
+            Console.WriteLine($"{i + 1} - {condominio.AreasComuns[i]}");
+        }
+
+        int indice = Leitura.LerInt("Escolha a área: ") - 1;
+        if (indice < 0 || indice >= condominio.AreasComuns.Count)
+        {
+            Console.WriteLine("Área inválida.");
+            return;
+        }
+        AreaComum area = condominio.AreasComuns[indice];
+
+        string numero = Leitura.LerString("Número da unidade: ");
+        Unidade? unidade = condominio.BuscarUnidade(numero);
+        if (unidade == null)
+        {
+            Console.WriteLine("Unidade não encontrada.");
+            return;
+        }
+
+        DateTime inicio = Leitura.LerDataHora("Início (dd/MM/aaaa HH:mm): ");
+        DateTime fim = Leitura.LerDataHora("Fim (dd/MM/aaaa HH:mm): ");
+
+        try
+        {
+            Reserva reserva = area.Reservar(unidade, inicio, fim);
+            Console.WriteLine($"Reserva confirmada: {reserva}");
+        }
+        catch (UnidadeInadimplenteException ex)
+        {
+            Console.WriteLine($"Reserva negada: {ex.Message}");
+            Console.WriteLine("Regularize as taxas em aberto (opção 6) para poder reservar.");
+        }
+        catch (HorarioIndisponivelException ex)
+        {
+            Console.WriteLine($"Horário indisponível: {ex.Message}");
+        }
+        catch (RegraDaAreaException ex)
+        {
+            Console.WriteLine($"Reserva fora da regra: {ex.Message}");
+            Console.WriteLine($"Regra da {ex.Area.Nome}: {ex.Area.DescreverRegra()}");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"Dados inválidos: {ex.Message}");
+        }
+    }
+
+    private void ListarReservas()
+    {
+        IReadOnlyList<Reserva> reservas = condominio.ListarProximasReservas();
+
+        if (reservas.Count == 0)
+        {
+            Console.WriteLine("Nenhuma reserva futura.");
+            return;
+        }
+
+        Console.WriteLine("=== PRÓXIMAS RESERVAS ===");
+        foreach (Reserva reserva in reservas)
+        {
+            Console.WriteLine(reserva);
         }
     }
 }
