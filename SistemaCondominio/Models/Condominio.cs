@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-// Classe central do domínio: agrega unidades e ocorrências e concentra as regras do condomínio.
+// Classe central do domínio: agrega unidades, áreas comuns e ocorrências e concentra as regras do condomínio.
 public class Condominio
 {
     public string Nome { get; private set; }
@@ -10,10 +10,12 @@ public class Condominio
     // Listas privadas para garantir encapsulamento (ninguém de fora altera diretamente com Add/Remove)
     private List<Unidade> unidades = new List<Unidade>();
     private List<Ocorrencia> ocorrencias = new List<Ocorrencia>();
+    private List<AreaComum> areasComuns = new List<AreaComum>();
 
     // Exposição somente leitura para consulta no Menu e relatórios
     public IReadOnlyList<Unidade> Unidades => unidades;
     public IReadOnlyList<Ocorrencia> Ocorrencias => ocorrencias;
+    public IReadOnlyList<AreaComum> AreasComuns => areasComuns;
 
     public Condominio(string nome)
     {
@@ -21,6 +23,11 @@ public class Condominio
             throw new ArgumentException("O nome do condomínio não pode ser vazio.");
 
         Nome = nome.Trim();
+
+        // Áreas comuns padrão do condomínio (cada uma com a sua regra de reserva)
+        AdicionarAreaComum(new SalaoDeFestas("Salão de Festas", 80));
+        AdicionarAreaComum(new Churrasqueira("Churrasqueira", 20));
+        AdicionarAreaComum(new Quadra("Quadra", 10));
     }
 
     // Valida nulidade e duplicidade pelo número da unidade (ignorando maiúsculas/minúsculas)
@@ -111,5 +118,25 @@ public class Condominio
             throw new ArgumentException("Ocorrência inválida.");
 
         ocorrencias.Add(ocorrencia);
+    }
+
+    // Valida nulidade e duplicidade pelo nome da área (ignorando maiúsculas/minúsculas)
+    public void AdicionarAreaComum(AreaComum area)
+    {
+        if (area == null)
+            throw new ArgumentException("Área comum inválida.");
+
+        if (areasComuns.Any(a => a.Nome.Equals(area.Nome, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException($"Já existe uma área comum com o nome {area.Nome}.");
+
+        areasComuns.Add(area);
+    }
+
+    // Junta as próximas reservas de todas as áreas, em ordem de data
+    public IReadOnlyList<Reserva> ListarProximasReservas()
+    {
+        return areasComuns.SelectMany(a => a.ListarProximasReservas())
+                          .OrderBy(r => r.Inicio)
+                          .ToList();
     }
 }
