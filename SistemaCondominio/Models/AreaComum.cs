@@ -24,7 +24,7 @@ public abstract class AreaComum
         Capacidade = capacidade;
     }
 
-    // Cada área tem a sua regra de reserva (lança exceção se não for atendida)
+    // Cada área tem a sua regra de reserva (lança RegraDaAreaException se não for atendida)
     public abstract void ValidarReserva(DateTime inicio, DateTime fim);
 
     // Texto da regra, usado no menu antes de reservar
@@ -39,8 +39,7 @@ public abstract class AreaComum
 
         // 2. Unidade inadimplente não reserva área comum
         if (unidade.EstaInadimplente())
-            throw new InvalidOperationException(
-                $"A unidade {unidade.Numero} está inadimplente e não pode reservar áreas comuns.");
+            throw new UnidadeInadimplenteException(unidade);
 
         // 3. Regra própria da área (polimorfismo)
         ValidarReserva(inicio, fim);
@@ -48,8 +47,7 @@ public abstract class AreaComum
         // 4. Não pode ter duas reservas no mesmo horário
         Reserva? conflito = reservas.FirstOrDefault(r => r.ConflitaCom(inicio, fim));
         if (conflito != null)
-            throw new InvalidOperationException(
-                $"{Nome} já está reservado(a) nesse horário ({conflito.Inicio:dd/MM/yyyy HH:mm} até {conflito.Fim:HH:mm}).");
+            throw new HorarioIndisponivelException(conflito);
 
         reservas.Add(nova);
         return nova;

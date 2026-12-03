@@ -13,7 +13,7 @@ public class SalaoDeFestas : AreaComum
     public override void ValidarReserva(DateTime inicio, DateTime fim)
     {
         if (inicio.Date < DateTime.Today.AddDays(DiasAntecedencia))
-            throw new InvalidOperationException(
+            throw new RegraDaAreaException(this,
                 $"O salão de festas precisa ser reservado com pelo menos {DiasAntecedencia} dias de antecedência.");
     }
 

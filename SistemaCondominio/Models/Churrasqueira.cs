@@ -13,9 +13,10 @@ public class Churrasqueira : AreaComum
     public override void ValidarReserva(DateTime inicio, DateTime fim)
     {
         if (fim.Date != inicio.Date)
-            throw new InvalidOperationException("A reserva da churrasqueira deve começar e terminar no mesmo dia.");
+            throw new RegraDaAreaException(this,
+                "A reserva da churrasqueira deve começar e terminar no mesmo dia.");
         if (fim.TimeOfDay > HorarioLimite)
-            throw new InvalidOperationException(
+            throw new RegraDaAreaException(this,
                 $"A churrasqueira só pode ser usada até as {HorarioLimite:hh\\:mm}.");
     }
 

@@ -13,7 +13,7 @@ public class Quadra : AreaComum
     public override void ValidarReserva(DateTime inicio, DateTime fim)
     {
         if (fim - inicio > DuracaoMaxima)
-            throw new InvalidOperationException(
+            throw new RegraDaAreaException(this,
                 $"A quadra pode ser reservada por no máximo {DuracaoMaxima.TotalHours} horas.");
     }
 
