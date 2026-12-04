@@ -604,13 +604,18 @@ public class ModalNovoMorador : FormModalBase
         try
         {
             Morador novo = new Morador(txtNome.Text.Trim(), txtCpf.Text.Trim(), txtTelefone.Text.Trim());
-            unidade.AdicionarMorador(novo);
+            // Condominio confere se o CPF já existe em qualquer unidade antes de adicionar
+            condominio.AdicionarMorador(unidade, novo);
             DialogResult = DialogResult.OK;
             Close();
         }
         catch (ArgumentException ex)
         {
             DialogoSistema.Erro(this, "Dados inválidos", ex.Message);
+        }
+        catch (InvalidOperationException ex)
+        {
+            DialogoSistema.Erro(this, "CPF já cadastrado", ex.Message);
         }
     }
 }
