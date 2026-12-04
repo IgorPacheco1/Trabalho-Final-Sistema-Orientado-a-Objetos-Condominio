@@ -76,7 +76,7 @@ O código-fonte do diagrama (Mermaid) está em [`diagrama-de-classes.mmd`](diagr
 
 - **Igor Nunes Pacheco:** Desenvolvimento das classes [AreaComum](../SistemaCondominio/Models/AreaComum.cs) e [Reserva](../SistemaCondominio/Models/Reserva.cs).
 - **Eduardo Henrick Souza Lopes:** Desenvolvimento das classes [Condomínio](../SistemaCondominio/Models/Condominio.cs) e [Menu](../SistemaCondominio/Menu.cs).
-- **Davi Satler Rodrigues:** Responsável pelas documentações e testes.
+- **Davi Satler Rodrigues:** Responsável pelas documentações e [testes](Testes-de-Usabilidade.md).
 - **Matheus Lage da Silva:** Desenvolvimento das classes [Morador](../SistemaCondominio/Models/Morador.cs) e [Ocorrência](../SistemaCondominio/Models/Ocorrencia.cs).
 - **Raphael Angelo Alves:** Desenvolvimento das classes ([Unidade.cs](../SistemaCondominio/Models/Unidade.cs)) e [Taxa](../SistemaCondominio/Models/Taxa.cs).
 
