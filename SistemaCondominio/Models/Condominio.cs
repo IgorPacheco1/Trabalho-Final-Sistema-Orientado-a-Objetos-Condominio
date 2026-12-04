@@ -11,13 +11,11 @@ public class Condominio
     private List<Unidade> unidades = new List<Unidade>();
     private List<AreaComum> areasComuns = new List<AreaComum>();
     private List<Ocorrencia> ocorrencias = new List<Ocorrencia>();
-    private List<AreaComum> areasComuns = new List<AreaComum>();
 
     // Exposição somente leitura para consulta no Menu, UI e relatórios
     public IReadOnlyList<Unidade> Unidades => unidades;
     public IReadOnlyList<AreaComum> AreasComuns => areasComuns;
     public IReadOnlyList<Ocorrencia> Ocorrencias => ocorrencias;
-    public IReadOnlyList<AreaComum> AreasComuns => areasComuns;
 
     public Condominio(string nome)
     {
@@ -141,18 +139,6 @@ public class Condominio
             throw new ArgumentException("Ocorrência inválida.");
 
         ocorrencias.Add(ocorrencia);
-    }
-
-    // Valida nulidade e duplicidade pelo nome da área (ignorando maiúsculas/minúsculas)
-    public void AdicionarAreaComum(AreaComum area)
-    {
-        if (area == null)
-            throw new ArgumentException("Área comum inválida.");
-
-        if (areasComuns.Any(a => a.Nome.Equals(area.Nome, StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidOperationException($"Já existe uma área comum com o nome {area.Nome}.");
-
-        areasComuns.Add(area);
     }
 
     // Junta as próximas reservas de todas as áreas, em ordem de data
