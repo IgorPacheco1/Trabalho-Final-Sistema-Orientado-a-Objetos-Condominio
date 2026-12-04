@@ -19,7 +19,7 @@ public class Ocorrencia
 
         Data = DateTime.Now;
         Situacao = SituacaoOcorrencia.Aberta;
-        Descricao = descricao;
+        Descricao = descricao.Trim();
         Autor = autor;
     }
 
@@ -53,6 +53,8 @@ public class Ocorrencia
         Situacao = novaSituacao;
     }
 
-
-
-}
+    public override string ToString()
+    {
+        return $"[{Situacao}] {Descricao} - autor: {Autor.Nome} - {Data:dd/MM/yyyy HH:mm}";
+    }
+}
