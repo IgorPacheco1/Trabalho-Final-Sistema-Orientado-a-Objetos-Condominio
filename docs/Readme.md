@@ -69,3 +69,35 @@ SistemaCondominio/
 ![Diagrama de classes do Sistema de Condomínio](diagrama-de-classes.png)
 
 O código-fonte do diagrama (Mermaid) está em [`diagrama-de-classes.mmd`](diagrama-de-classes.mmd), para facilitar a atualização conforme o projeto evoluir.
+
+---
+
+## Função de cada integrante
+
+- **Igor Nunes Pacheco:** Desenvolvimento das classes [AreaComum](../SistemaCondominio/Models/AreaComum.cs) e [Reserva](../SistemaCondominio/Models/Reserva.cs).
+- **Eduardo Henrick Souza Lopes:** Desenvolvimento das classes [Condomínio](../SistemaCondominio/Models/Condominio.cs) e [Menu](../SistemaCondominio/Menu.cs).
+- **Davi Satler Rodrigues:** Responsável pelas documentações e testes.
+- **Matheus Lage da Silva:** Desenvolvimento das classes [Morador](../SistemaCondominio/Models/Morador.cs) e [Ocorrência](../SistemaCondominio/Models/Ocorrencia.cs).
+- **Raphael Angelo Alves:** Desenvolvimento das classes ([Unidade.cs](../SistemaCondominio/Models/Unidade.cs)) e [Taxa](../SistemaCondominio/Models/Taxa.cs).
+
+**OBS:** Essa divisão de tarefas foi feita ao início do projeto, ao longo da implementação, novas demandas foram surgindo. Com isso, o restante das classes foram desenvolvidas em conjunto na medida em que o projeto evoluia.
+
+## Como compilar e executar
+
+### Passo a passo
+
+1. Clone o repositório e entre na pasta do projeto:
+
+   ```bash
+   git clone <URL-DO-REPOSITORIO>
+   cd SistemaCondominio
+   ```
+
+   > Se o `SistemaCondominio.csproj` estiver dentro de uma subpasta com o mesmo nome, entre nela: `cd SistemaCondominio/SistemaCondominio`
+
+
+2. Execute a aplicação:
+
+   ```bash
+   dotnet run
+   ```
