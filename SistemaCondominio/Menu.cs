@@ -162,10 +162,11 @@ public class Menu
         {
             // O construtor de Morador valida nome, CPF (11 dígitos) e telefone (10-11 dígitos)
             Morador morador = new Morador(nome, cpf, telefone);
-            unidade.AdicionarMorador(morador);
+            // Condominio confere se o CPF já existe em qualquer unidade antes de adicionar
+            condominio.AdicionarMorador(unidade, morador);
             Console.WriteLine($"Morador {morador.Nome} adicionado à unidade {unidade.Numero}!");
         }
-        catch (ArgumentException ex)
+        catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
         {
             Console.WriteLine($"Erro ao cadastrar morador: {ex.Message}");
         }

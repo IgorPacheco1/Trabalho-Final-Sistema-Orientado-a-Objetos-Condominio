@@ -69,6 +69,25 @@ public class Condominio
         return null;
     }
 
+    // Adiciona o morador na unidade garantindo que o CPF seja único no condomínio inteiro
+    // (a Unidade só confere CPF repetido dentro dela mesma)
+    public void AdicionarMorador(Unidade unidade, Morador morador)
+    {
+        if (unidade == null)
+            throw new ArgumentException("Unidade inválida.");
+        if (morador == null)
+            throw new ArgumentException("Morador inválido.");
+
+        foreach (Unidade u in unidades)
+        {
+            if (u.BuscarMorador(morador.Cpf) != null)
+                throw new InvalidOperationException(
+                    $"O CPF {morador.Cpf} já está cadastrado na unidade {u.Numero}.");
+        }
+
+        unidade.AdicionarMorador(morador);
+    }
+
     // Adiciona uma nova área comum validando duplicidade de nome
     public void AdicionarAreaComum(AreaComum area)
     {
