@@ -93,11 +93,17 @@ O código-fonte do diagrama (Mermaid) está em [`diagrama-de-classes.mmd`](diagr
    cd SistemaCondominio
    ```
 
-   > Se o `SistemaCondominio.csproj` estiver dentro de uma subpasta com o mesmo nome, entre nela: `cd SistemaCondominio/SistemaCondominio`
 
+2. Execute a versão desejada:
 
-2. Execute a aplicação:
+   **Interface (UI):**
 
    ```bash
-   dotnet run
+   dotnet run --project SistemaCondominio.UI
+   ```
+
+   **Console:**
+
+   ```bash
+   dotnet run --project SistemaCondominio
    ```
