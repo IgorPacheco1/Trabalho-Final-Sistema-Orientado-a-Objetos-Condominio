@@ -1,67 +1,137 @@
 classDiagram
 direction TB
 class Condominio {
+  +string Nome
   -List~Unidade~ unidades
-  -List~AreaComum~ areas
-  -List~Reserva~ reservas
+  -List~AreaComum~ areasComuns
   -List~Ocorrencia~ ocorrencias
-  +CadastrarUnidade(Unidade)
+  +AdicionarUnidade(Unidade)
+  +BuscarUnidade(numero) Unidade
+  +AdicionarMorador(Unidade, Morador)
+  +BuscarMoradorPorCpf(cpf) Morador
+  +AdicionarAreaComum(AreaComum)
+  +BuscarAreaComum(nome) AreaComum
   +GerarTaxasDoMes(mes, ano)
-  +ReservarArea(...)
-  +ListarInadimplentes()
-  +RegistrarOcorrencia(...)
+  +ListarInadimplentes() List~Unidade~
+  +AdicionarOcorrencia(Ocorrencia)
+  +ListarProximasReservas() List~Reserva~
 }
 class Unidade {
   <<abstract>>
   +string Numero
-  +double AreaM2
-  +AdicionarMorador(Morador)
-  +EstaInadimplente() bool
+  +decimal AreaM2
+  -List~Morador~ moradores
+  -List~Taxa~ taxas
   +CalcularTaxa()* decimal
+  +AdicionarMorador(Morador)
+  +BuscarMorador(cpf) Morador
+  +AdicionarTaxa(Taxa)
+  +BuscarTaxa(mes, ano) Taxa
+  +PagarTaxa(mes, ano)
+  +EstaInadimplente() bool
+  +TotalEmAberto() decimal
 }
-class Apartamento { +int QuantidadeVagas }
-class Cobertura { +double AreaTerraco
-  +bool PossuiPiscina }
-class SalaComercial { +string RamoAtividade }
+class Apartamento {
+  +int QuantidadeVagas
+  +CalcularTaxa() decimal
+}
+class Cobertura {
+  +decimal AreaTerraco
+  +bool PossuiPiscina
+  +CalcularTaxa() decimal
+}
+class SalaComercial {
+  +string RamoAtividade
+  +CalcularTaxa() decimal
+}
 class AreaComum {
   <<abstract>>
   +string Nome
   +int Capacidade
+  -List~Reserva~ reservas
   +ValidarReserva(inicio, fim)*
   +DescreverRegra()* string
+  +Reservar(Unidade, inicio, fim) Reserva
+  +ListarProximasReservas() List~Reserva~
 }
-class SalaoDeFestas { +int DiasAntecedencia }
-class Churrasqueira { +TimeSpan HorarioLimite }
-class Quadra { +TimeSpan DuracaoMaxima }
-class Morador { +string Nome
+class SalaoDeFestas {
+  +int DiasAntecedencia = 7
+  +ValidarReserva(inicio, fim)
+}
+class Churrasqueira {
+  +TimeSpan HorarioLimite = 22h
+  +ValidarReserva(inicio, fim)
+}
+class Quadra {
+  +TimeSpan DuracaoMaxima = 2h
+  +ValidarReserva(inicio, fim)
+}
+class Reserva {
+  +AreaComum Area
+  +Unidade Unidade
+  +DateTime Inicio
+  +DateTime Fim
+  +ConflitaCom(inicio, fim) bool
+}
+class Morador {
+  +string Nome
   +string Cpf
-  +string Telefone }
-class Taxa { +int Mes
+  +string Telefone
+}
+class Taxa {
+  +int Mes
   +int Ano
   +decimal Valor
   +DateTime Vencimento
   +bool Paga
+  +DateTime DataPagamento
   +Pagar()
-  +EstaVencida() bool }
-class Reserva { +DateTime Inicio
-  +DateTime Fim
-  +ConflitaCom(inicio, fim) bool }
-class Ocorrencia { +string Descricao
+  +EstaVencida() bool
+}
+class Ocorrencia {
+  +string Descricao
   +DateTime Data
   +SituacaoOcorrencia Situacao
-  +AlterarSituacao(nova) }
+  +Morador Autor
+  +AlterarSituacao(nova)
+}
+class SituacaoOcorrencia {
+  <<enumeration>>
+  Aberta
+  EmAndamento
+  Resolvida
+}
+class InvalidOperationException {
+  <<.NET>>
+}
+class RegraDeNegocioException
+class UnidadeInadimplenteException {
+  +Unidade Unidade
+}
+class HorarioIndisponivelException {
+  +Reserva ReservaExistente
+}
+class RegraDaAreaException {
+  +AreaComum Area
+}
+
 Unidade <|-- Apartamento
 Unidade <|-- Cobertura
 Unidade <|-- SalaComercial
 AreaComum <|-- SalaoDeFestas
 AreaComum <|-- Churrasqueira
 AreaComum <|-- Quadra
+InvalidOperationException <|-- RegraDeNegocioException
+RegraDeNegocioException <|-- UnidadeInadimplenteException
+RegraDeNegocioException <|-- HorarioIndisponivelException
+RegraDeNegocioException <|-- RegraDaAreaException
+
 Condominio "1" o-- "*" Unidade
 Condominio "1" o-- "*" AreaComum
-Condominio "1" o-- "*" Reserva
 Condominio "1" o-- "*" Ocorrencia
 Unidade "1" o-- "*" Morador
 Unidade "1" *-- "*" Taxa
-Reserva "*" --> "1" AreaComum
+AreaComum "1" *-- "*" Reserva
 Reserva "*" --> "1" Unidade
 Ocorrencia "*" --> "1" Morador : autor
+Ocorrencia --> SituacaoOcorrencia
