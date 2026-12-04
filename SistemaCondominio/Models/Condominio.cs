@@ -2,17 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-// Classe central do domínio: agrega unidades e ocorrências e concentra as regras do condomínio.
+// Classe central do domínio: agrega unidades, áreas comuns e ocorrências e concentra as regras do condomínio.
 public class Condominio
 {
     public string Nome { get; private set; }
 
     // Listas privadas para garantir encapsulamento (ninguém de fora altera diretamente com Add/Remove)
     private List<Unidade> unidades = new List<Unidade>();
+    private List<AreaComum> areasComuns = new List<AreaComum>();
     private List<Ocorrencia> ocorrencias = new List<Ocorrencia>();
 
-    // Exposição somente leitura para consulta no Menu e relatórios
+    // Exposição somente leitura para consulta no Menu, UI e relatórios
     public IReadOnlyList<Unidade> Unidades => unidades;
+    public IReadOnlyList<AreaComum> AreasComuns => areasComuns;
     public IReadOnlyList<Ocorrencia> Ocorrencias => ocorrencias;
 
     public Condominio(string nome)
@@ -60,6 +62,27 @@ public class Condominio
         }
 
         return null;
+    }
+
+    // Adiciona uma nova área comum validando duplicidade de nome
+    public void AdicionarAreaComum(AreaComum area)
+    {
+        if (area == null)
+            throw new ArgumentException("Área comum inválida.");
+
+        if (areasComuns.Any(a => a.Nome.Equals(area.Nome, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException($"Já existe uma área comum cadastrada com o nome '{area.Nome}'.");
+
+        areasComuns.Add(area);
+    }
+
+    public AreaComum? BuscarAreaComum(string nome)
+    {
+        if (string.IsNullOrWhiteSpace(nome))
+            return null;
+
+        string nomeLimpo = nome.Trim();
+        return areasComuns.FirstOrDefault(a => a.Nome.Equals(nomeLimpo, StringComparison.OrdinalIgnoreCase));
     }
 
     // Gera as taxas de todas as unidades para um mês/ano com vencimento fixo no dia 10.
